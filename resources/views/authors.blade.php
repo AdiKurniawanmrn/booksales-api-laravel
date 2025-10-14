@@ -71,7 +71,6 @@
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Nama</th>
                     <th>Bio</th>
                 </tr>
@@ -79,7 +78,6 @@
             <tbody>
                 @foreach ($authors as $item)
                 <tr>
-                    <td>{{ $item['id'] }}</td>
                     <td>{{ $item['name'] }}</td>
                     <td>{{ $item['bio'] }}</td>
                 </tr>

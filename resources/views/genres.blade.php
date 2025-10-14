@@ -71,7 +71,6 @@
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Nama</th>
                     <th>Deskripsi</th>
                 </tr>
@@ -79,7 +78,6 @@
             <tbody>
                 @foreach ($genres as $item)
                 <tr>
-                    <td>{{ $item['id'] }}</td>
                     <td>{{ $item['name'] }}</td>
                     <td>{{ $item['description'] }}</td>
                 </tr>

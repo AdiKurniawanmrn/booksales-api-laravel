@@ -6,8 +6,7 @@ class GenresController extends Controller
 {
     public function index()
     {
-        $data = new Genres();
-        $genres = $data->getGenres();
+        $genres = Genres::all();
 
         return view('genres', ['genres' => $genres]);
     }

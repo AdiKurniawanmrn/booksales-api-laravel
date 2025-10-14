@@ -8,8 +8,7 @@ class BooksController extends Controller
 {
     public function index()
      {
-        $data = new Books();
-        $books = $data->getBooks();
+        $books = Books::all();
 
         return view('books', ['books' => $books]);
     }
