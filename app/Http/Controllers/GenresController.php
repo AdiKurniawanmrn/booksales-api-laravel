@@ -8,6 +8,10 @@ class GenresController extends Controller
     {
         $genres = Genres::all();
 
-        return view('genres', ['genres' => $genres]);
+        return response()->json([
+            "success" => true,
+            "message" => "get All Resource",
+            "data" => $genres
+        ], 200);
     }
 }

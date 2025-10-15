@@ -10,6 +10,10 @@ class BooksController extends Controller
      {
         $books = Books::all();
 
-        return view('books', ['books' => $books]);
+         return response()->json([
+            "success" => true,
+            "message" => "get All Resource",
+            "data" => $books
+        ], 200);
     }
 }
