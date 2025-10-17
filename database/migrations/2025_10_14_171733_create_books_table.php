@@ -17,8 +17,9 @@ return new class extends Migration
             $table->text('description');
             $table->integer('price');
             $table->integer('stock');
-            $table->integer('genre_id');
-            $table->integer('authors_id');
+            $table->string('cover_photo');
+            $table->unsignedBigInteger('genres_id');
+            $table->unsignedBigInteger('authors_id');
             $table->timestamps();
         });
     }
