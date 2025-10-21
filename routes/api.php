@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BooksController;
@@ -12,12 +13,31 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
 //menggunakan route apiresurce untuk mendeklarasikan route books secara otomatis(get, post, put, show , delete)
-Route::apiResource('books', BooksController::class);
 
-//menggunakan route apiresurce untuk mendeklarasikan route authors secara otomatis(get, post, put, show , delete)
-Route::apiResource('authors', AuthorsController::class);
+Route::apiResource('books', BooksController::class)->only(['index','show']);
+Route::apiResource('genres', GenresController::class)->only(['index','show']);
+Route::apiResource('authors', AuthorsController::class)->only(['index','show']);
 
-//menggunakan route apiresurce untuk mendeklarasikan route genrres secara otomatis(get, post, put, show , delete)
-Route::apiResource('genres', GenresController::class);
+Route::middleware(['auth:api'])->group(function(){
+    Route::middleware(['role:admin'])->group(function(){
+        Route::apiResource('books', BooksController::class)->only(['store','update','destroy']);
+    });
+
+});
+
+Route::middleware(['auth:api'])->group(function(){
+    Route::middleware(['role:admin'])->group(function(){
+        Route::apiResource('genres', GenresController::class)->only(['store','update','destroy']);
+    });
+});
+Route::middleware(['auth:api'])->group(function(){
+    Route::middleware(['role:admin'])->group(function(){
+        Route::apiResource('authors', AuthorsController::class)->only(['store','update','destroy']);
+    });
+});
+
