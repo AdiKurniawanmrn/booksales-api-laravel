@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('stock');
             $table->string('cover_photo');
-            $table->unsignedBigInteger('genres_id');
+            $table->foreignId('genres_id')->constrained('genres')->onDelete('cascade');
             $table->unsignedBigInteger('authors_id');
             $table->timestamps();
         });

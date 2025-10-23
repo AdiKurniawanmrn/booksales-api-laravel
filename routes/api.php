@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BooksController;
 use App\Http\Controllers\AuthorsController;
 use App\Http\Controllers\GenresController;
+use App\Http\Controllers\TransactionController;
 use App\Models\Authors;
 use App\Models\Books;
 
@@ -23,6 +24,7 @@ Route::apiResource('books', BooksController::class)->only(['index','show']);
 Route::apiResource('genres', GenresController::class)->only(['index','show']);
 Route::apiResource('authors', AuthorsController::class)->only(['index','show']);
 
+
 Route::middleware(['auth:api'])->group(function(){
     Route::middleware(['role:admin'])->group(function(){
         Route::apiResource('books', BooksController::class)->only(['store','update','destroy']);
@@ -30,7 +32,7 @@ Route::middleware(['auth:api'])->group(function(){
 
 });
 
-Route::middleware(['auth:api'])->group(function(){
+Route::middleware(['apiauth:'])->group(function(){
     Route::middleware(['role:admin'])->group(function(){
         Route::apiResource('genres', GenresController::class)->only(['store','update','destroy']);
     });
@@ -39,5 +41,13 @@ Route::middleware(['auth:api'])->group(function(){
     Route::middleware(['role:admin'])->group(function(){
         Route::apiResource('authors', AuthorsController::class)->only(['store','update','destroy']);
     });
+});
+
+Route::middleware(['role:customer'])->group(function(){
+    Route::apiResource('transactions', TransactionController::class)->only(['update','store','show']);
+});
+
+    Route::middleware(['role:admin'])->group(function(){
+    Route::apiResource('transactions', TransactionController::class)->only(['index','destroy']);
 });
 
